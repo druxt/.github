@@ -5,7 +5,7 @@
 # DruxtJS
 
 [![npm](https://img.shields.io/npm/v/druxt?label=druxt&color=00a4d3)](https://www.npmjs.com/package/druxt)
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/druxt/druxt.js/blob/develop/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/druxt/druxt.js/blob/0.x/LICENSE)
 [![Discord](https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white)](https://discord.druxtjs.org)
 
 > Druxt = DRUpal + nUXT.
@@ -121,7 +121,7 @@ sets out what that means for a site you are building today.
 
 - [Discord](https://discord.druxtjs.org) for questions and conversation
 - [Issues](https://github.com/druxt/druxt.js/issues) for bugs and feature requests
-- [Contributing guide](https://github.com/druxt/druxt.js/blob/develop/CONTRIBUTING.md)
+- [Contributing guide](https://github.com/druxt/druxt.js/blob/0.x/CONTRIBUTING.md)
   if you want to send a patch
 
 ## Maintainer
