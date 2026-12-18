@@ -12,9 +12,9 @@
 
 Druxt connects a [Drupal](https://www.drupal.org) backend to a
 [Nuxt](https://v2.nuxt.com) frontend. Drupal stays the editorial system your
-authors already know. Nuxt renders the site. Druxt does the work between them:
-it reads Drupal's JSON:API and turns routes, content entities, menus, blocks
-and views into Vue components you can theme.
+authors already know. Nuxt renders the site. Between them, Druxt reads
+Drupal's JSON:API and turns routes, content entities, menus, blocks and views
+into Vue components you can theme.
 
 You choose how much of it to use. `druxt-site` gives you a whole decoupled site
 out of the box, driven by your Drupal display configuration. Or install single
@@ -34,8 +34,8 @@ That gives you Drupal 11 and Nuxt 2 in one repository, already talking to each
 other. `npm run setup` needs PHP 8.3 or newer and Composer on your `PATH`, and
 stops with an error if either is missing. The backend runs on local PHP and
 SQLite, so Docker is not required. The
-[getting started tutorial](https://druxtjs.org/tutorials/getting-started) walks
-the same steps and explains each one.
+[getting started tutorial](https://druxtjs.org/tutorials/getting-started)
+covers the same steps and explains each one.
 
 ## Documentation
 
@@ -56,7 +56,7 @@ or [Nuxt for Drupal developers](https://druxtjs.org/explanation/nuxt-for-drupal-
 
 | Repository | Role |
 | ---------- | ---- |
-| [druxt.js](https://github.com/druxt/druxt.js) | The monorepo. Nine Nuxt modules: [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site), [views](https://druxtjs.org/modules/views) |
+| [druxt.js](https://github.com/druxt/druxt.js) | The monorepo of Nuxt modules: [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site), [views](https://druxtjs.org/modules/views) |
 | [druxt_drupal](https://github.com/druxt/druxt_drupal) | The Drupal module, mirrored from [drupal.org/project/druxt](https://www.drupal.org/project/druxt) |
 | [druxt-auth](https://github.com/druxt/druxt-auth) | OAuth authentication, versioned separately from the monorepo |
 
@@ -86,7 +86,7 @@ already maintains, and contributes back to them.
 
 | Module | Why Druxt needs it |
 | ------ | ------------------ |
-| [druxt](https://www.drupal.org/project/druxt) | Exposes the resources the frontend asks for, and the display configuration behind them |
+| [druxt](https://www.drupal.org/project/druxt) | Exposes the resources the frontend reads, and the display configuration behind them |
 | [decoupled_router](https://www.drupal.org/project/decoupled_router) | Translates a path into a route, which is what makes decoupled routing possible |
 | [jsonapi_menu_items](https://www.drupal.org/project/jsonapi_menu_items) | Serves whole menu trees over JSON:API |
 | [jsonapi_views](https://www.drupal.org/project/jsonapi_views) | Serves Views results over JSON:API |
@@ -96,13 +96,15 @@ already maintains, and contributes back to them.
 
 ## Community modules
 
-[github.com/druxt-contrib](https://github.com/druxt-contrib) holds integrations
-that sit outside the core framework:
-[CKEditor 5](https://github.com/druxt-contrib/druxt-ckeditor),
-[Config Pages](https://github.com/druxt-contrib/druxt-config-pages),
-[Layout Builder](https://github.com/druxt-contrib/druxt-layout-builder),
-[Layout Paragraphs](https://github.com/druxt-contrib/druxt-layout-paragraphs)
-and [Node Preview](https://github.com/druxt-contrib/druxt-node-preview).
+[github.com/druxt-contrib](https://github.com/druxt-contrib) has the
+integrations kept apart from the core framework:
+
+- [Canvas](https://github.com/druxt-contrib/druxt-canvas)
+- [CKEditor 5](https://github.com/druxt-contrib/druxt-ckeditor)
+- [Config Pages](https://github.com/druxt-contrib/druxt-config-pages)
+- [Layout Builder](https://github.com/druxt-contrib/druxt-layout-builder)
+- [Layout Paragraphs](https://github.com/druxt-contrib/druxt-layout-paragraphs)
+- [Node Preview](https://github.com/druxt-contrib/druxt-node-preview)
 
 ## Project status
 
