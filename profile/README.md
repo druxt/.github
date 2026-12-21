@@ -32,7 +32,8 @@ npm run dev
 That gives you Drupal 11 and Nuxt 2 in one repository, already talking to each
 other. `--install` sets up the Drupal backend as well, on local PHP and SQLite,
 so Docker isn't required. It needs PHP 8.3 or newer and Composer on your
-`PATH`. Without them it installs the frontend only and prints the next steps.
+`PATH`. Without them it stops and says what to install. Once they're in
+place, `npm run setup` installs the rest, and `npm run dev` starts the site.
 The
 [getting started tutorial](https://druxtjs.org/tutorials/getting-started)
 covers the same steps and explains each one.
