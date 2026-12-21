@@ -1,5 +1,5 @@
 <a href="https://druxtjs.org">
-  <img src="banner.svg" alt="DruxtJS: The Fully Decoupled Drupal Framework">
+  <img src="banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
 </a>
 
 # DruxtJS
@@ -24,27 +24,28 @@ you already have.
 ## Start here
 
 ```sh
-npx giget@1 gh:druxt/quickstart#develop my-druxt-site
+npx giget@1 gh:druxt/quickstart#0.x my-druxt-site --install
 cd my-druxt-site
-npm run setup
 npm run dev
 ```
 
 That gives you Drupal 11 and Nuxt 2 in one repository, already talking to each
-other. `npm run setup` needs PHP 8.3 or newer and Composer on your `PATH`, and
-stops with an error if either is missing. The backend runs on local PHP and
-SQLite, so Docker is not required. The
+other. `--install` sets up the Drupal backend as well, on local PHP and SQLite,
+so Docker isn't required. It needs PHP 8.3 or newer and Composer on your
+`PATH`. Without them it stops and says what to install. Once they're in
+place, `npm run setup` installs the rest, and `npm run dev` starts the site.
+The
 [getting started tutorial](https://druxtjs.org/tutorials/getting-started)
 covers the same steps and explains each one.
 
 ## Documentation
 
-| Section | What you will find |
-| ------- | ------------------ |
-| [Tutorials](https://druxtjs.org/tutorials) | Learn by building: a first site, theming, a login flow, deployment, a custom module |
-| [How-to guides](https://druxtjs.org/how-to) | Solve one problem: CORS, proxying, multilingual, Storybook, deployment, upgrades |
-| [Explanation](https://druxtjs.org/explanation) | How it works: routing, schemas, component resolution, request topology |
-| [Reference](https://druxtjs.org/api) | Generated API documentation for every module and component |
+| Section                                        | What you will find                                                                  |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Tutorials](https://druxtjs.org/tutorials)     | Learn by building: a first site, theming, a login flow, deployment, a custom module |
+| [How-to guides](https://druxtjs.org/how-to)    | Solve one problem: CORS, proxying, multilingual, Storybook, deployment, upgrades    |
+| [Explanation](https://druxtjs.org/explanation) | How it works: routing, schemas, component resolution, request topology              |
+| [Reference](https://druxtjs.org/api)           | Generated API documentation for every module and component                          |
 
 Coming from one side of the stack only? Start with
 [Drupal for Nuxt developers](https://druxtjs.org/explanation/drupal-for-nuxt-developers)
@@ -54,42 +55,48 @@ or [Nuxt for Drupal developers](https://druxtjs.org/explanation/nuxt-for-drupal-
 
 ### The framework
 
-| Repository | Role |
-| ---------- | ---- |
-| [druxt.js](https://github.com/druxt/druxt.js) | The monorepo of Nuxt modules: [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site), [views](https://druxtjs.org/modules/views) |
-| [druxt_drupal](https://github.com/druxt/druxt_drupal) | The Drupal module, mirrored from [drupal.org/project/druxt](https://www.drupal.org/project/druxt) |
-| [druxt-auth](https://github.com/druxt/druxt-auth) | OAuth authentication, versioned separately from the monorepo |
+| Repository                                            | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [druxt.js](https://github.com/druxt/druxt.js)         | The monorepo of Nuxt modules: [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site), [views](https://druxtjs.org/modules/views) |
+| [druxt_drupal](https://github.com/druxt/druxt_drupal) | The Drupal module, mirrored from [drupal.org/project/druxt](https://www.drupal.org/project/druxt)                                                                                                                                                                                                                                                                                                                                                      |
+| [druxt-auth](https://github.com/druxt/druxt-auth)     | OAuth authentication, versioned separately from the monorepo                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ### Starter kits
 
-Every one is a GitHub template. Press "Use this template", or use the `giget`
-command above.
+Each one is a GitHub template: press "Use this template" on its page.
 
-| Template | Use it when |
-| -------- | ----------- |
-| [quickstart](https://github.com/druxt/quickstart) | You want the standard pairing: Drupal and Nuxt side by side |
-| [quickstart-druxt-site-tome](https://github.com/druxt/quickstart-druxt-site-tome) | You want content in git and no database, via [Tome](https://www.drupal.org/project/tome) |
-| [quickstart-druxt-serverless](https://github.com/druxt/quickstart-druxt-serverless) | You want a fully static build with no live Drupal in production |
-| [module-template](https://github.com/druxt/module-template) | You are writing your own Druxt module |
+| Template                                                                            | Use it when                                                                              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [quickstart](https://github.com/druxt/quickstart)                                   | You want the standard pairing: Drupal and Nuxt side by side                              |
+| [quickstart-druxt-site-tome](https://github.com/druxt/quickstart-druxt-site-tome)   | You want content in git and no database, via [Tome](https://www.drupal.org/project/tome) |
+| [quickstart-druxt-serverless](https://github.com/druxt/quickstart-druxt-serverless) | You want a fully static build with no live Drupal in production                          |
+| [module-template](https://github.com/druxt/module-template)                         | You are writing your own Druxt module                                                    |
 
 ### Demos
 
-| Demo | What it shows |
-| ---- | ------------- |
-| [demo.druxtjs.org](https://demo.druxtjs.org) | The framework's own demo site |
-| [umami.demo.druxtjs.org](https://umami.demo.druxtjs.org) | Drupal's Umami food magazine, rendered by Druxt, in English and Spanish |
+| Demo                                                        | What it shows                                                           |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [demo.druxtjs.org](https://demo.druxtjs.org)                | The framework's own demo site                                           |
+| [umami.demo.druxtjs.org](https://umami.demo.druxtjs.org)    | Drupal's Umami food magazine, rendered by Druxt, in English and Spanish |
+| [Umami Storybook](https://storybook.umami.demo.druxtjs.org) | The Umami demo's components, one at a time                              |
+
+To edit the Umami demo yourself with nothing to install, open a copy that runs
+on recorded Drupal responses:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/druxt/druxt-drupal-mock-umami?quickstart=1)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/druxt/druxt-drupal-mock-umami?file=DEMO.md)
 
 ## The Drupal side
 
 Druxt is not a fork of anything. It builds on modules the Drupal community
 already maintains, and contributes back to them.
 
-| Module | Why Druxt needs it |
-| ------ | ------------------ |
-| [druxt](https://www.drupal.org/project/druxt) | Exposes the resources the frontend reads, and the display configuration behind them |
-| [decoupled_router](https://www.drupal.org/project/decoupled_router) | Translates a path into a route, which is what makes decoupled routing possible |
-| [jsonapi_menu_items](https://www.drupal.org/project/jsonapi_menu_items) | Serves whole menu trees over JSON:API |
-| [jsonapi_views](https://www.drupal.org/project/jsonapi_views) | Serves Views results over JSON:API |
+| Module                                                                  | Why Druxt needs it                                                                  |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [druxt](https://www.drupal.org/project/druxt)                           | Exposes the resources the frontend reads, and the display configuration behind them |
+| [decoupled_router](https://www.drupal.org/project/decoupled_router)     | Translates a path into a route, which is what makes decoupled routing possible      |
+| [jsonapi_menu_items](https://www.drupal.org/project/jsonapi_menu_items) | Serves whole menu trees over JSON:API                                               |
+| [jsonapi_views](https://www.drupal.org/project/jsonapi_views)           | Serves Views results over JSON:API                                                  |
 
 [Simple OAuth](https://www.drupal.org/project/simple_oauth) pairs with
 `druxt-auth` when you need authenticated users.
@@ -111,10 +118,12 @@ integrations kept apart from the core framework:
 The npm packages are 0.x and run on Vue 2.7 and Nuxt 2. That is deliberate
 rather than neglected, and the plan is public:
 
-- **1.0.0** is a stability release for the current stack. Bug fixes,
+- **1.0.0** is the first stable release and the last on Nuxt 2. Bug fixes,
   documentation and examples. No new features.
-- **2.0.0** is the rewrite: Nuxt 4, Vue 3, TypeScript, and the `@druxt`
-  namespace.
+- **2.0.0** is a rewrite for Nuxt 3 and 4, Vue 3 and TypeScript, with its
+  packages under `@druxt/*`. It's in progress on the
+  [`2.0.x` branch](https://github.com/druxt/druxt.js/tree/2.0.x). Follow
+  [#337](https://github.com/druxt/druxt.js/issues/337) for news.
 
 [Support and versioning](https://druxtjs.org/explanation/support-and-versioning)
 sets out what that means for a site you are building today.

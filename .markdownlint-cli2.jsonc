@@ -1,0 +1,15 @@
+{
+  // MD013 (line length) is off: prose reflows, and a hard wrap in Markdown
+  // shows up as a diff on every edit to the paragraph rather than the sentence.
+  // MD033 (inline HTML) is off: the profile puts an anchor around its banner.
+  // MD041 is off: the profile opens with the banner, not a heading.
+  // CODE_OF_CONDUCT.md is the Contributor Covenant as published, so it is left
+  // as it is.
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD033": false,
+    "MD041": false
+  },
+  "ignores": ["**/node_modules/**", ".vale/**", "CODE_OF_CONDUCT.md"]
+}
