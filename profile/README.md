@@ -24,16 +24,16 @@ you already have.
 ## Start here
 
 ```sh
-npx giget@1 gh:druxt/quickstart#develop my-druxt-site
+npx giget@1 gh:druxt/quickstart#0.x my-druxt-site --install
 cd my-druxt-site
-npm run setup
 npm run dev
 ```
 
 That gives you Drupal 11 and Nuxt 2 in one repository, already talking to each
-other. `npm run setup` needs PHP 8.3 or newer and Composer on your `PATH`, and
-stops with an error if either is missing. The backend runs on local PHP and
-SQLite, so Docker is not required. The
+other. `--install` sets up the Drupal backend as well, on local PHP and SQLite,
+so Docker isn't required. It needs PHP 8.3 or newer and Composer on your
+`PATH`. Without them it installs the frontend only and prints the next steps.
+The
 [getting started tutorial](https://druxtjs.org/tutorials/getting-started)
 covers the same steps and explains each one.
 
@@ -62,8 +62,7 @@ or [Nuxt for Drupal developers](https://druxtjs.org/explanation/nuxt-for-drupal-
 
 ### Starter kits
 
-Every one is a GitHub template. Press "Use this template", or use the `giget`
-command above.
+Each one is a GitHub template: press "Use this template" on its page.
 
 | Template | Use it when |
 | -------- | ----------- |
@@ -78,6 +77,13 @@ command above.
 | ---- | ------------- |
 | [demo.druxtjs.org](https://demo.druxtjs.org) | The framework's own demo site |
 | [umami.demo.druxtjs.org](https://umami.demo.druxtjs.org) | Drupal's Umami food magazine, rendered by Druxt, in English and Spanish |
+| [Umami Storybook](https://storybook.umami.demo.druxtjs.org) | The Umami demo's components, one at a time |
+
+To edit the Umami demo yourself with nothing to install, open a copy that runs
+on recorded Drupal responses:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/druxt/druxt-drupal-mock-umami?quickstart=1)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/druxt/druxt-drupal-mock-umami?file=DEMO.md)
 
 ## The Drupal side
 
@@ -111,10 +117,12 @@ integrations kept apart from the core framework:
 The npm packages are 0.x and run on Vue 2.7 and Nuxt 2. That is deliberate
 rather than neglected, and the plan is public:
 
-- **1.0.0** is a stability release for the current stack. Bug fixes,
+- **1.0.0** is the first stable release and the last on Nuxt 2. Bug fixes,
   documentation and examples. No new features.
-- **2.0.0** is the rewrite: Nuxt 4, Vue 3, TypeScript, and the `@druxt`
-  namespace.
+- **2.0.0** is a rewrite for Nuxt 3 and 4, Vue 3 and TypeScript, with its
+  packages under `@druxt/*`. It's in progress on the
+  [`2.0.x` branch](https://github.com/druxt/druxt.js/tree/2.0.x). Follow
+  [#337](https://github.com/druxt/druxt.js/issues/337) for news.
 
 [Support and versioning](https://druxtjs.org/explanation/support-and-versioning)
 sets out what that means for a site you are building today.
