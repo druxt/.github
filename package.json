@@ -1,0 +1,25 @@
+{
+  "name": "druxt-github",
+  "private": true,
+  "description": "The Druxt organization's profile and default community files on GitHub.",
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "lint": "npm run lint:format && npm run lint:md && npm run lint:cspell && npm run lint:prose && npm run lint:private && npm run lint:attribution",
+    "lint:format": "prettier --check .",
+    "lint:format:fix": "prettier --write .",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "lint:cspell": "cspell lint --no-progress --no-must-find-files --gitignore --dot \"**/*.{md,yml,yaml,json,jsonc,mjs,cjs,sh}\"",
+    "lint:prose": "npm run lint:prose:install && .vale/bin/vale --config .vale.ini --glob='!{**/node_modules/**,.vale/**,vale/**,CODE_OF_CONDUCT.md}' .",
+    "lint:prose:install": "bash scripts/install-vale.sh .vale/bin .vale/styles",
+    "lint:private": "node scripts/lint-private-refs.mjs",
+    "lint:attribution": "bash scripts/check-attribution.sh --files-only",
+    "lint:commit": "commitlint"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "cspell": "10.7.0",
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.2"
+  }
+}

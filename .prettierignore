@@ -1,0 +1,5 @@
+package-lock.json
+.vale/
+# markdownlint-cli2 reads this with a parser that rejects what Prettier writes.
+.markdownlint-cli2.jsonc
+CODE_OF_CONDUCT.md
