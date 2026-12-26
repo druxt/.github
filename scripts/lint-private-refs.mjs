@@ -19,12 +19,13 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 /** Development hosts that are meant to be here. */
-const ALLOWED = [/^localhost$/i, /^127\./, /^::1$/]
+const ALLOWED = [/^localhost$/i, /^127(?:\.\d{1,3}){3}$/, /^::1$/]
 
 /** Hosts nobody outside the author's network can resolve. */
 const PRIVATE_HOST = [
-  /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(local|internal|lan|home|corp|intranet)$/i,
+  /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(local|internal|lan|home|home\.arpa|corp|intranet)$/i,
   /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/,
+  /^169\.254\.\d{1,3}\.\d{1,3}$/,
   /^192\.168\.\d{1,3}\.\d{1,3}$/,
   /^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/,
   /^f[cd][0-9a-f]{2}:/i,
@@ -32,31 +33,69 @@ const PRIVATE_HOST = [
 ]
 
 /**
- * Scheme, then the authority's host.
+ * The host after a scheme's `://`, or after `git@`. The scheme itself is not
+ * matched, since looking for one at every character makes a long line slow.
  *
  * Userinfo is stepped over rather than captured, because a git remote often
  * carries it, as in `https://user:token@host/path`, and capturing the user
  * instead of the host would let the whole URL through. It ends before a path,
  * a query or a fragment, so an address in those is never read as the host.
  */
-const URL_HOST =
-  /(?:[a-z][a-z0-9+.-]*:\/\/(?:[^/?#@\s]*@)?|\bgit@)(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9._-]+)/gi
+const URL_HOST = /(?::\/\/(?:[^/?#@\s]*@)?|\bgit@)(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9._-]+)/gi
 
 /**
- * The IPv4 address an IPv4-mapped IPv6 address carries, in either of its
- * written forms, `::ffff:10.0.0.12` or `::ffff:a00:c`, so that it is judged
- * as that address. Any other host is returned as it is.
+ * A host as a browser reads it, so that an address is judged the same in any
+ * spelling: `0x0a00000c` is `10.0.0.12`, and `0:0:0:0:0:0:0:1` is `::1`. An
+ * IPv6 address that carries an IPv4 one, as `::ffff:10.0.0.12` does, is that
+ * IPv4 address. Anything that is no host is returned as it is.
  *
- * @param {string} host - The host.
- * @returns {string} The IPv4 address, or the host.
+ * @param {string} written - The host, without brackets.
+ * @returns {string} The host to judge.
  */
-function unmapped(host) {
-  const dotted = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(host)
-  if (dotted) return dotted[1]
-  const hex = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i.exec(host)
+function normal(written) {
+  let host
+  try {
+    const { hostname } = new URL(`http://${written.includes(':') ? `[${written}]` : written}/`)
+    host = hostname.replace(/^\[|\]$/g, '')
+  } catch {
+    return written
+  }
+  const hex = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(host)
   if (!hex) return host
   const [high, low] = [parseInt(hex[1], 16), parseInt(hex[2], 16)]
   return [high >> 8, high & 255, low >> 8, low & 255].join('.')
+}
+
+/**
+ * Whether only a private network resolves a host.
+ *
+ * @param {string} host - The host, in any spelling.
+ * @returns {boolean} True for a private one.
+ */
+function isPrivate(host) {
+  const judged = normal(host)
+  if (ALLOWED.some((pattern) => pattern.test(judged))) return false
+  return PRIVATE_HOST.some((pattern) => pattern.test(judged))
+}
+
+/**
+ * What follows a scheme, for a URL parser to find the host in: it may be
+ * percent-encoded, or behind more than one `@`, where a pattern reads another.
+ */
+const URL_AFTER = /:\/\/(?=([^\s"'`<>]{1,2048}))/g
+
+/**
+ * The host a browser takes from what follows a scheme.
+ *
+ * @param {string} rest - The URL without its scheme.
+ * @returns {string|undefined} The host, or nothing when it is no URL.
+ */
+function parsed(rest) {
+  try {
+    return new URL(`http://${rest}`).hostname.replace(/^\[|\]$|[^\w\]]+$/g, '')
+  } catch {
+    return undefined
+  }
 }
 
 /**
@@ -68,23 +107,29 @@ function unmapped(host) {
 export function findPrivateRefs(text) {
   const found = []
   text.split('\n').forEach((line, index) => {
+    // By where each reference starts, so one that both readings find is one.
+    const refs = new Map()
+    for (const match of line.matchAll(URL_AFTER)) {
+      const host = parsed(match[1])
+      if (host && isPrivate(host)) refs.set(match.index, host)
+    }
     for (const match of line.matchAll(URL_HOST)) {
       // A bracketed address is whole as written, colons at its end included.
       // Any other host may have the sentence's punctuation after it.
       const host = match[1].startsWith('[') ? match[1].slice(1, -1) : match[1].replace(/[.:]+$/, '')
-      const judged = unmapped(host)
-      if (ALLOWED.some((pattern) => pattern.test(judged))) continue
-      if (PRIVATE_HOST.some((pattern) => pattern.test(judged))) {
-        found.push({ line: index + 1, host })
-      }
+      if (isPrivate(host)) refs.set(match.index, host)
     }
+    for (const [, host] of [...refs].sort(([a], [b]) => a - b))
+      found.push({ line: index + 1, host })
   })
   return found
 }
 
 /** The tracked files, which are the ones that get published. */
 export function trackedFiles(root = ROOT) {
-  return execFileSync('git', ['-C', root, 'ls-files', '-z'], { encoding: 'utf8' })
+  return execFileSync('git', ['-C', root, 'ls-files', '-z'], {
+    encoding: 'utf8',
+  })
     .split('\0')
     .filter(Boolean)
 }
@@ -109,7 +154,11 @@ export function lintPrivateRefs(root = ROOT) {
     let text
     try {
       text = fs.readFileSync(path.join(root, file), 'utf8')
-    } catch {
+    } catch (error) {
+      // A submodule is listed as a file and is a directory, and a deleted file
+      // is listed until the deletion is staged. Any other failure would leave
+      // a file unread behind a clean result.
+      if (!['EISDIR', 'ENOENT'].includes(error.code)) throw error
       continue
     }
     if (text.includes('\0')) continue

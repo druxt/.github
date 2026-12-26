@@ -4,11 +4,60 @@
 # back to the file name. Any attribute but alt may be on the tag, so a tag
 # carrying alt never matches; alt="" is a decorative image, and is fine.
 # https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
-extends: existence
+# Vale's own text leaves tags out, so the script reads the file as written, and
+# leaves out fenced code and code spans, where a tag is an example.
+extends: script
 message: 'An img without an alt attribute. Describe it, or mark it decorative with alt="".'
 link: https://www.w3.org/WAI/tutorials/images/decision-tree/
 level: error
 scope: raw
-nonword: true
-raw:
-  - '(?i)<img(?:\s+(?!(?:alt|(?:v-bind)?:alt(?:\.[\w-]+)*)[\s=/>]|v-bind\s*=\s*(?:"[^"]*\balt\b[^"]*"|''[^'']*\balt\b[^'']*''))[^\s=/>"'']+(?:\s*=\s*(?:"[^"]*"|''[^'']*''|[^\s"''>]+))?)*\s*/?>'
+script: |
+  text := import("text")
+  matches := []
+  // Where the code is: each fenced block, closed by the same character at
+  // least as many times, and each code span.
+  code := []
+  fence := ""
+  start := 0
+  at := 0
+  for line in text.split(scope, "\n") {
+    mark := text.re_find("^[ \\t]*(?:> ?)*[ \\t]*(`{3,}|~{3,})(.*)$", line, 1)
+    if mark != undefined {
+      run := mark[0][1].text
+      rest := text.trim_space(mark[0][2].text)
+      if fence == "" {
+        if !(run[0] == '`' && text.contains(rest, "`")) {
+          fence = run
+          start = at
+        }
+      } else if run[0] == fence[0] && len(run) >= len(fence) && rest == "" {
+        code = append(code, [start, at + len(line)])
+        fence = ""
+      }
+    }
+    at += len(line) + 1
+  }
+  if fence != "" { code = append(code, [start, len(scope)]) }
+  spans := text.re_find("``[^`\\n]+(?:`[^`\\n]+)*``|`[^`\\n]+`", scope, -1)
+  if spans == undefined { spans = [] }
+  for span in spans { code = append(code, [span[0].begin, span[0].end]) }
+  // Every attribute of a tag is read in turn, so an alt inside another
+  // attribute's value is not taken for one. Vue's :alt and v-bind count.
+  value := "\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s\"'>]+)"
+  name := "[^\\s=/>\"']+"
+  tag := "(?i)<img(?:\\s+" + name + "(?:" + value + ")?)*\\s*/?>"
+  found := text.re_find(tag, scope, -1)
+  if found == undefined { found = [] }
+  for image in found {
+    skip := false
+    for part in code {
+      if image[0].begin >= part[0] && image[0].end <= part[1] { skip = true }
+    }
+    attributes := text.re_find("\\s(" + name + ")(?:" + value + ")?", image[0].text, -1)
+    if attributes == undefined { attributes = [] }
+    for attribute in attributes {
+      if text.re_match("(?i)^(?:(?:v-bind)?:)?alt(?:\\.[\\w-]+)*$", attribute[1].text) { skip = true }
+      if text.to_lower(attribute[1].text) == "v-bind" && text.re_match("(?i)\\balt\\b", attribute[0].text) { skip = true }
+    }
+    if !skip { matches = append(matches, {begin: image[0].begin, end: image[0].end}) }
+  }
