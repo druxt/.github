@@ -5,7 +5,7 @@ Contributions are welcome across every repository in the
 [druxt-contrib](https://github.com/druxt-contrib) organizations.
 
 A repository with its own `CONTRIBUTING.md` overrides this page. Read that one
-first; this is the default for repositories that have none.
+first. This page is the default for repositories that have none.
 
 ## Before you start
 
@@ -20,24 +20,24 @@ first; this is the default for repositories that have none.
 
 ## Which repository
 
-| You want to change | Go to |
-| ------------------ | ----- |
-| A Nuxt module: routing, entities, menus, blocks, views, schema | [druxt/druxt.js](https://github.com/druxt/druxt.js) |
-| Authentication | [druxt/druxt-auth](https://github.com/druxt/druxt-auth) |
-| The Drupal module | [drupal.org/project/druxt](https://www.drupal.org/project/druxt), not the GitHub mirror |
-| Another Drupal module Druxt depends on | That module's queue on drupal.org |
-| A starter kit | The starter kit's own repository |
-| The documentation | [druxt/druxt.js](https://github.com/druxt/druxt.js), under `docs/` |
+| You want to change                                             | Go to                                                                                   |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| A Nuxt module: routing, entities, menus, blocks, views, schema | [druxt/druxt.js](https://github.com/druxt/druxt.js)                                     |
+| Authentication                                                 | [druxt/druxt-auth](https://github.com/druxt/druxt-auth)                                 |
+| The Drupal module                                              | [drupal.org/project/druxt](https://www.drupal.org/project/druxt), not the GitHub mirror |
+| Another Drupal module Druxt depends on                         | That module's queue on drupal.org                                                       |
+| A starter kit                                                  | The starter kit's own repository                                                        |
+| The documentation                                              | [druxt/druxt.js](https://github.com/druxt/druxt.js), under `docs/`                      |
 
 Drupal-side work belongs on drupal.org. The GitHub copies of Drupal modules are
 mirrors, and a pull request against a mirror cannot be merged into the project.
 
 ## Sending a change
 
-- Branch from `develop` unless the repository says otherwise.
+- Branch from the repository's default branch unless it says otherwise.
 - Use [Conventional Commits](https://www.conventionalcommits.org) for commit
-  messages and for the pull request title. These repositories squash on merge,
-  so the title becomes the commit subject and a non-conventional one breaks the
+  messages and for the pull request title. These repositories squash on merge.
+  The title becomes the commit subject, and a non-conventional one breaks the
   commit lint on the target branch.
 - Add tests where the repository has them, and say why if you have not.
 - Keep the change focused. An unrelated fix in the same pull request is harder

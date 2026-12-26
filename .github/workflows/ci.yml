@@ -1,0 +1,117 @@
+---
+name: CI
+
+# The checks `npm run lint` runs, one job each so one failure doesn't hide the
+# rest, plus the pull request's commits and the workflows themselves.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  lint:
+    name: lint (${{ matrix.script }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - lint:format
+          - lint:md
+          - lint:cspell
+          - lint:prose
+          - lint:private
+    steps:
+      # Actions are pinned to commit SHAs, not tags. A tag is a mutable
+      # reference to code that runs with this repository's credentials.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      # corepack reads the packageManager field, so the npm that wrote the lock
+      # file is the one that installs it.
+      - run: corepack enable npm && corepack prepare --activate
+
+      - run: npm ci
+
+      - run: npm run ${{ matrix.script }}
+
+  # The pull request's own commits. These repositories squash-merge, so a prose
+  # title becomes the commit subject and breaks the next push to the target.
+  commit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: corepack enable npm && corepack prepare --activate
+
+      - run: npm ci
+
+      # The pull request's head, not the merge commit GitHub checks out.
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run lint:commit -- --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+
+  # The work is the author's. No commit, pull request description or tracked
+  # file may credit an AI tool as author, co-author or generator.
+  attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - env:
+          ATTRIBUTION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          MERGE_REQUEST_DESCRIPTION: ${{ github.event.pull_request.body }}
+        run: bash scripts/check-attribution.sh
+
+  # The workflows, with a pinned, checksum-verified actionlint, and the shell
+  # scripts, with the shellcheck the runner image has.
+  workflows:
+    runs-on: ubuntu-latest
+    env:
+      ACTIONLINT_VERSION: '1.7.12'
+      ACTIONLINT_SHA256: '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: actionlint
+        run: |
+          curl -sSLo actionlint.tar.gz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  actionlint.tar.gz" | sha256sum -c -
+          tar -xzf actionlint.tar.gz actionlint
+          ./actionlint
+
+      - name: shellcheck
+        if: ${{ !cancelled() }}
+        run: shellcheck -S warning scripts/*.sh

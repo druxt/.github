@@ -1,0 +1,53 @@
+# From A11y 0.1.0, https://github.com/jdkato/a11y (MIT; see vale/NOTICE.md). The site's copy: the
+# level is error and the package's tests are left out.
+# A URL as link text is read out character by character. The page has a
+# name; use it.
+# https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context
+# Vale hides a URL before a rule reads the text, so the rule reads the file
+# as written. The script leaves out fenced code and code spans, where a link
+# is an example and not a link.
+extends: script
+message: 'A URL as link text. A screen reader spells it out; name the page instead.'
+link: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context
+level: error
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  // Where the code is: each fenced block, closed by the same character at
+  // least as many times, and each code span.
+  code := []
+  fence := ""
+  start := 0
+  at := 0
+  for line in text.split(scope, "\n") {
+    mark := text.re_find("^[ \\t]*(?:> ?)*[ \\t]*(`{3,}|~{3,})(.*)$", line, 1)
+    if mark != undefined {
+      run := mark[0][1].text
+      rest := text.trim_space(mark[0][2].text)
+      if fence == "" {
+        if !(run[0] == '`' && text.contains(rest, "`")) {
+          fence = run
+          start = at
+        }
+      } else if run[0] == fence[0] && len(run) >= len(fence) && rest == "" {
+        code = append(code, [start, at + len(line)])
+        fence = ""
+      }
+    }
+    at += len(line) + 1
+  }
+  if fence != "" { code = append(code, [start, len(scope)]) }
+  spans := text.re_find("``[^`\\n]+(?:`[^`\\n]+)*``|`[^`\\n]+`", scope, -1)
+  if spans == undefined { spans = [] }
+  for span in spans { code = append(code, [span[0].begin, span[0].end]) }
+  label := "(?i)\\[\\s*(?:https?://|www\\.)[^\\]]*\\](?:\\(|\\[)|<a\\b[^>]*>\\s*(?:https?://|www\\.)[^<]*</a>"
+  found := text.re_find(label, scope, -1)
+  if found == undefined { found = [] }
+  for link in found {
+    inside := false
+    for part in code {
+      if link[0].begin >= part[0] && link[0].end <= part[1] { inside = true }
+    }
+    if !inside { matches = append(matches, {begin: link[0].begin, end: link[0].end}) }
+  }
