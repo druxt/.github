@@ -1,5 +1,6 @@
 bsdtar
 contrib
+dashi
 Druxt
 druxt
 DruxtJS

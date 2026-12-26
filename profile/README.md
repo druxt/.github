@@ -2,26 +2,81 @@
   <img src="banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
 </a>
 
-# DruxtJS
+<p align="center">
+  <a href="https://druxtjs.org"><strong>Documentation</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/druxt/druxt-examples"><strong>Examples</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/druxt/quickstart"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
+  <a href="https://discord.druxtjs.org"><strong>Discord</strong></a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/druxt?label=druxt&color=00a4d3)](https://www.npmjs.com/package/druxt)
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/druxt/druxt.js/blob/0.x/LICENSE)
-[![Discord](https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&logoColor=white)](https://discord.druxtjs.org)
+<p align="center">
+  <a href="https://www.npmjs.com/package/druxt"><img src="https://img.shields.io/npm/v/druxt?label=druxt&amp;color=00a4d3" alt="The latest druxt version on npm"></a>
+  <a href="https://github.com/druxt/druxt.js"><img src="https://img.shields.io/github/stars/druxt/druxt.js?label=stars&amp;color=3b8070" alt="Stars on druxt.js"></a>
+  <a href="https://github.com/druxt/druxt.js/blob/1.0.x/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://discord.druxtjs.org"><img src="https://img.shields.io/badge/chat-Discord-5865F2?logo=discord&amp;logoColor=white" alt="Chat on Discord"></a>
+</p>
 
-> Druxt = DRUpal + nUXT.
+# Drupal behind, Nuxt in front
 
-Druxt connects a [Drupal](https://www.drupal.org) backend to a
-[Nuxt](https://v2.nuxt.com) frontend. Drupal stays the editorial system your
-authors already know. Nuxt renders the site. Between them, Druxt reads
-Drupal's JSON:API and turns routes, content entities, menus, blocks and views
-into Vue components you can theme.
+Druxt connects a [Drupal](https://www.drupal.org) backend to a [Nuxt](https://v2.nuxt.com) frontend. Editors keep the Drupal they know. You theme the site in Vue, with one component for each part of a page.
 
-You choose how much of it to use. `druxt-site` gives you a whole decoupled site
-out of the box, driven by your Drupal display configuration. Or install single
-modules and add decoupled routing, entity rendering or menus to a Nuxt project
-you already have.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/druxt/.github/main/profile/how-it-works-dark.svg">
+  <img src="https://raw.githubusercontent.com/druxt/.github/main/profile/how-it-works.svg" alt="The fields of an Article display in Drupal go through Druxt to the Vue component of the same name in Nuxt">
+</picture>
 
-## Start here
+Take the whole site with `druxt-site`, or add one module to a Nuxt project you already have: routing, entities, menus, blocks or views.
+
+## See it running
+
+Each of these opens in your browser, on recorded Drupal responses. You don't need to install anything.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-umami"><img src="https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp" alt="The Umami front page: recipe cards under the magazine's name"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-umami">Umami</a></strong><br>
+      Drupal's food magazine, with Bootstrap<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x">Open in StackBlitz</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-commerce"><img src="https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp" alt="The shop's front page: its welcome banner under a search box"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-commerce">Commerce</a></strong><br>
+      A Commerce Kickstart shop, with UnoCSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x">Open in StackBlitz</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-haven"><img src="https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp" alt="The Haven front page, with a rainforest behind its headline"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-haven">Haven</a></strong><br>
+      Drupal CMS's Haven site, with daisyUI<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-mercury"><img src="https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp" alt="The Mercury front page, with a white headline on deep blue"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-mercury">Mercury</a></strong><br>
+      Drupal CMS's component library, with UnoCSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-dashi"><img src="https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp" alt="The Dashi front page: a featured pasta bake recipe"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-dashi">Dashi</a></strong><br>
+      Drupal CMS's food magazine, with Tailwind CSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/druxt/druxt-example-vue"><img src="https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp" alt="The meal planner: a list of recipes to drag onto a week"></a><br>
+      <strong><a href="https://github.com/druxt/druxt-example-vue">Vue</a></strong><br>
+      A meal planner in Vue, with no Nuxt<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x">Open in StackBlitz</a>
+    </td>
+  </tr>
+</table>
+
+[**druxt-examples**](https://github.com/druxt/druxt-examples) has them all, with a [Node.js tool](https://github.com/druxt/druxt-example-nodejs) as well. Umami is also [live on a real Drupal](https://umami.demo.druxtjs.org), in English and Spanish, with its components in [Storybook](https://storybook.umami.demo.druxtjs.org).
+
+## Start your own
 
 ```sh
 npx giget@1 gh:druxt/quickstart#0.x my-druxt-site --install
@@ -29,117 +84,44 @@ cd my-druxt-site
 npm run dev
 ```
 
-That gives you Drupal 11 and Nuxt 2 in one repository, already talking to each
-other. `--install` sets up the Drupal backend as well, on local PHP and SQLite,
-so Docker isn't required. It needs PHP 8.3 or newer and Composer on your
-`PATH`. Without them it stops and says what to install. Once they're in
-place, `npm run setup` installs the rest, and `npm run dev` starts the site.
-The
-[getting started tutorial](https://druxtjs.org/tutorials/getting-started)
-covers the same steps and explains each one.
+That is Drupal 11 and Nuxt 2 in one repository, already talking to each other. It needs PHP 8.3 or newer and Composer, and no Docker. The [getting started tutorial](https://druxtjs.org/tutorials/getting-started) explains each step.
 
-## Documentation
+| Template                                                                            | Use it when you want                                                             |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [quickstart](https://github.com/druxt/quickstart)                                   | Drupal and Nuxt side by side                                                     |
+| [quickstart-druxt-site-tome](https://github.com/druxt/quickstart-druxt-site-tome)   | Content in git and no database, with [Tome](https://www.drupal.org/project/tome) |
+| [quickstart-druxt-serverless](https://github.com/druxt/quickstart-druxt-serverless) | A static site, with no Drupal in production                                      |
+| [module-template](https://github.com/druxt/module-template)                         | To write a Druxt module                                                          |
 
-| Section                                        | What you will find                                                                  |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [Tutorials](https://druxtjs.org/tutorials)     | Learn by building: a first site, theming, a login flow, deployment, a custom module |
-| [How-to guides](https://druxtjs.org/how-to)    | Solve one problem: CORS, proxying, multilingual, Storybook, deployment, upgrades    |
-| [Explanation](https://druxtjs.org/explanation) | How it works: routing, schemas, component resolution, request topology              |
-| [Reference](https://druxtjs.org/api)           | Generated API documentation for every module and component                          |
+## Learn
 
-Coming from one side of the stack only? Start with
-[Drupal for Nuxt developers](https://druxtjs.org/explanation/drupal-for-nuxt-developers)
-or [Nuxt for Drupal developers](https://druxtjs.org/explanation/nuxt-for-drupal-developers).
+| Section                                            | What you will find                                                                                                                                                                  |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Tutorials**](https://druxtjs.org/tutorials)     | Build a first site, theme it, add a login, deploy it                                                                                                                                |
+| [**How-to guides**](https://druxtjs.org/how-to)    | Solve one problem: CORS, proxying, languages, Storybook, upgrades                                                                                                                   |
+| [**Explanation**](https://druxtjs.org/explanation) | How it works, for [Nuxt developers](https://druxtjs.org/explanation/drupal-for-nuxt-developers) and [Drupal developers](https://druxtjs.org/explanation/nuxt-for-drupal-developers) |
+| [**Reference**](https://druxtjs.org/api)           | Every module and component                                                                                                                                                          |
 
-## What is here
+## What it's made of
 
-### The framework
+| Part                  | What is in it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nuxt modules**      | [druxt.js](https://github.com/druxt/druxt.js) holds [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site) and [views](https://druxtjs.org/modules/views). [druxt-auth](https://github.com/druxt/druxt-auth) signs people in. |
+| **Community modules** | [Canvas](https://github.com/druxt-contrib/druxt-canvas), [CKEditor 5](https://github.com/druxt-contrib/druxt-ckeditor), [Config Pages](https://github.com/druxt-contrib/druxt-config-pages), [Layout Builder](https://github.com/druxt-contrib/druxt-layout-builder), [Layout Paragraphs](https://github.com/druxt-contrib/druxt-layout-paragraphs) and [Node Preview](https://github.com/druxt-contrib/druxt-node-preview), in [druxt-contrib](https://github.com/druxt-contrib)                                                                   |
+| **Drupal modules**    | [Druxt](https://www.drupal.org/project/druxt), on [Decoupled Router](https://www.drupal.org/project/decoupled_router), [JSON:API Menu Items](https://www.drupal.org/project/jsonapi_menu_items) and [JSON:API Views](https://www.drupal.org/project/jsonapi_views). [Simple OAuth](https://www.drupal.org/project/simple_oauth) goes with druxt-auth.                                                                                                                                                                                               |
 
-| Repository                                            | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [druxt.js](https://github.com/druxt/druxt.js)         | The monorepo of Nuxt modules: [druxt](https://druxtjs.org/modules/druxt), [blocks](https://druxtjs.org/modules/blocks), [breadcrumb](https://druxtjs.org/modules/breadcrumb), [entity](https://druxtjs.org/modules/entity), [menu](https://druxtjs.org/modules/menu), [router](https://druxtjs.org/modules/router), [schema](https://druxtjs.org/modules/schema), [site](https://druxtjs.org/modules/site), [views](https://druxtjs.org/modules/views) |
-| [druxt_drupal](https://github.com/druxt/druxt_drupal) | The Drupal module, mirrored from [drupal.org/project/druxt](https://www.drupal.org/project/druxt)                                                                                                                                                                                                                                                                                                                                                      |
-| [druxt-auth](https://github.com/druxt/druxt-auth)     | OAuth authentication, versioned separately from the monorepo                                                                                                                                                                                                                                                                                                                                                                                           |
+## Where it's going
 
-### Starter kits
+| Version | Runs on             | What it is                                                                                                                                                  |
+| ------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0.x** | Nuxt 2, Vue 2.7     | On npm today                                                                                                                                                |
+| **1.0** | Nuxt 2, Vue 2.7     | The first stable release, and the last on Nuxt 2. Fixes, documentation and examples, with no new features.                                                  |
+| **2.0** | Nuxt 3 and 4, Vue 3 | A rewrite in TypeScript, [in progress](https://github.com/druxt/druxt.js/tree/2.0.x). Follow [#337](https://github.com/druxt/druxt.js/issues/337) for news. |
 
-Each one is a GitHub template: press "Use this template" on its page.
+[Support and versioning](https://druxtjs.org/explanation/support-and-versioning) says what that means for a site you build today.
 
-| Template                                                                            | Use it when                                                                              |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [quickstart](https://github.com/druxt/quickstart)                                   | You want the standard pairing: Drupal and Nuxt side by side                              |
-| [quickstart-druxt-site-tome](https://github.com/druxt/quickstart-druxt-site-tome)   | You want content in git and no database, via [Tome](https://www.drupal.org/project/tome) |
-| [quickstart-druxt-serverless](https://github.com/druxt/quickstart-druxt-serverless) | You want a fully static build with no live Drupal in production                          |
-| [module-template](https://github.com/druxt/module-template)                         | You are writing your own Druxt module                                                    |
+## Join in
 
-### Demos
+Ask on [Discord](https://discord.druxtjs.org), report a bug in [the issues](https://github.com/druxt/druxt.js/issues), or read [the contributing guide](https://github.com/druxt/druxt.js/blob/1.0.x/CONTRIBUTING.md) and send a patch.
 
-| Demo                                                        | What it shows                                                           |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [demo.druxtjs.org](https://demo.druxtjs.org)                | The framework's own demo site                                           |
-| [umami.demo.druxtjs.org](https://umami.demo.druxtjs.org)    | Drupal's Umami food magazine, rendered by Druxt, in English and Spanish |
-| [Umami Storybook](https://storybook.umami.demo.druxtjs.org) | The Umami demo's components, one at a time                              |
-
-To edit the Umami demo yourself with nothing to install, open a copy that runs
-on recorded Drupal responses:
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/druxt/druxt-drupal-mock-umami?quickstart=1)
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/druxt/druxt-drupal-mock-umami?file=DEMO.md)
-
-## The Drupal side
-
-Druxt is not a fork of anything. It builds on modules the Drupal community
-already maintains, and contributes back to them.
-
-| Module                                                                  | Why Druxt needs it                                                                  |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [druxt](https://www.drupal.org/project/druxt)                           | Exposes the resources the frontend reads, and the display configuration behind them |
-| [decoupled_router](https://www.drupal.org/project/decoupled_router)     | Translates a path into a route, which is what makes decoupled routing possible      |
-| [jsonapi_menu_items](https://www.drupal.org/project/jsonapi_menu_items) | Serves whole menu trees over JSON:API                                               |
-| [jsonapi_views](https://www.drupal.org/project/jsonapi_views)           | Serves Views results over JSON:API                                                  |
-
-[Simple OAuth](https://www.drupal.org/project/simple_oauth) pairs with
-`druxt-auth` when you need authenticated users.
-
-## Community modules
-
-[github.com/druxt-contrib](https://github.com/druxt-contrib) has the
-integrations kept apart from the core framework:
-
-- [Canvas](https://github.com/druxt-contrib/druxt-canvas)
-- [CKEditor 5](https://github.com/druxt-contrib/druxt-ckeditor)
-- [Config Pages](https://github.com/druxt-contrib/druxt-config-pages)
-- [Layout Builder](https://github.com/druxt-contrib/druxt-layout-builder)
-- [Layout Paragraphs](https://github.com/druxt-contrib/druxt-layout-paragraphs)
-- [Node Preview](https://github.com/druxt-contrib/druxt-node-preview)
-
-## Project status
-
-The npm packages are 0.x and run on Vue 2.7 and Nuxt 2. That is deliberate
-rather than neglected, and the plan is public:
-
-- **1.0.0** is the first stable release and the last on Nuxt 2. Bug fixes,
-  documentation and examples. No new features.
-- **2.0.0** is a rewrite for Nuxt 3 and 4, Vue 3 and TypeScript, with its
-  packages under `@druxt/*`. It's in progress on the
-  [`2.0.x` branch](https://github.com/druxt/druxt.js/tree/2.0.x). Follow
-  [#337](https://github.com/druxt/druxt.js/issues/337) for news.
-
-[Support and versioning](https://druxtjs.org/explanation/support-and-versioning)
-sets out what that means for a site you are building today.
-
-## Getting help
-
-- [Discord](https://discord.druxtjs.org) for questions and conversation
-- [Issues](https://github.com/druxt/druxt.js/issues) for bugs and feature requests
-- [Contributing guide](https://github.com/druxt/druxt.js/blob/0.x/CONTRIBUTING.md)
-  if you want to send a patch
-
-## Maintainer
-
-Druxt is built by [Stuart Clark](https://stuar.tc), a Drupal and JavaScript
-engineer in Ballarat, Australia. He writes about decoupled Drupal at
-[stuar.tc](https://stuar.tc) and is
-[Deciphered](https://www.drupal.org/u/deciphered) on drupal.org.
-
-MIT licensed.
+Druxt is built by [Stuart Clark](https://stuar.tc) in Ballarat, Australia. He writes about decoupled Drupal at [stuar.tc](https://stuar.tc), and is [Deciphered](https://www.drupal.org/u/deciphered) on drupal.org.
