@@ -74,7 +74,7 @@ Each of these opens in your browser, on recorded Drupal responses. You don't nee
   </tr>
 </table>
 
-[**druxt-examples**](https://github.com/druxt/druxt-examples) has them all, with a [Node.js tool](https://github.com/druxt/druxt-example-nodejs) as well. Umami is also [live on a real Drupal](https://umami.demo.druxtjs.org), in English and Spanish, with its components in [Storybook](https://storybook.umami.demo.druxtjs.org).
+[**druxt-examples**](https://github.com/druxt/druxt-examples) has them all, with a [Node.js tool](https://github.com/druxt/druxt-example-nodejs) as well. The [Commerce shop](https://commerce.demo.druxtjs.org) and [Umami](https://umami.demo.druxtjs.org) are also live on a real Drupal. Umami's components are in [Storybook](https://storybook.umami.demo.druxtjs.org).
 
 ## Start your own
 
