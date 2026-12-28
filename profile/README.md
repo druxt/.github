@@ -1,5 +1,5 @@
 <a href="https://druxtjs.org">
-  <img src="banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
+  <img src="https://raw.githubusercontent.com/druxt/.github/main/profile/banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
 </a>
 
 <p align="center">
