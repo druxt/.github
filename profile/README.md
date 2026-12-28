@@ -1,5 +1,5 @@
 <a href="https://druxtjs.org">
-  <img src="banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
+  <img src="https://raw.githubusercontent.com/druxt/.github/main/profile/banner.svg" alt="DruxtJS: the fully decoupled Drupal framework">
 </a>
 
 <p align="center">
@@ -31,48 +31,83 @@ Take the whole site with `druxt-site`, or add one module to a Nuxt project you a
 
 Each of these opens in your browser, on recorded Drupal responses. You don't need to install anything.
 
-<table>
+<!-- One small table for each example, so that they wrap on a phone. The captions
+     have the same number of lines, so that the rows line up, and no line is
+     wider than its picture, so that the tables are one width. -->
+
+<table align="left">
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-umami"><img src="https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp" alt="The Umami front page: recipe cards under the magazine's name"></a><br>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-umami"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp" alt="The Umami front page: recipe cards under the magazine's name"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-umami">Umami</a></strong><br>
-      Drupal's food magazine, with Bootstrap<br>
+      Drupal's food magazine,<br>
+      with Bootstrap<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x">Open in StackBlitz</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-commerce"><img src="https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp" alt="The shop's front page: its welcome banner under a search box"></a><br>
+  </tr>
+</table>
+
+<table align="left">
+  <tr>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-commerce"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp" alt="The shop's front page: its welcome banner under a search box"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-commerce">Commerce</a></strong><br>
-      A Commerce Kickstart shop, with UnoCSS<br>
+      A Commerce Kickstart shop,<br>
+      with UnoCSS<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x">Open in StackBlitz</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-haven"><img src="https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp" alt="The Haven front page, with a rainforest behind its headline"></a><br>
+  </tr>
+</table>
+
+<table align="left">
+  <tr>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-haven"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp" alt="The Haven front page, with a rainforest behind its headline"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-haven">Haven</a></strong><br>
-      Drupal CMS's Haven site, with daisyUI<br>
+      Drupal CMS's Haven site,<br>
+      with daisyUI<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
     </td>
   </tr>
+</table>
+
+<table align="left">
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-mercury"><img src="https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp" alt="The Mercury front page, with a white headline on deep blue"></a><br>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-mercury"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp" alt="The Mercury front page, with a white headline on deep blue"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-mercury">Mercury</a></strong><br>
-      Drupal CMS's component library, with UnoCSS<br>
+      Drupal CMS's components,<br>
+      with UnoCSS<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-dashi"><img src="https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp" alt="The Dashi front page: a featured pasta bake recipe"></a><br>
+  </tr>
+</table>
+
+<table align="left">
+  <tr>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-dashi"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp" alt="The Dashi front page: a featured pasta bake recipe"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-dashi">Dashi</a></strong><br>
-      Drupal CMS's food magazine, with Tailwind CSS<br>
+      Drupal CMS's food magazine,<br>
+      with Tailwind CSS<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://github.com/druxt/druxt-example-vue"><img src="https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp" alt="The meal planner: a list of recipes to drag onto a week"></a><br>
+  </tr>
+</table>
+
+<table align="left">
+  <tr>
+    <td>
+      <a href="https://github.com/druxt/druxt-example-vue"><img width="246" src="https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp" alt="The meal planner: a list of recipes to drag onto a week"></a><br>
       <strong><a href="https://github.com/druxt/druxt-example-vue">Vue</a></strong><br>
-      A meal planner in Vue, with no Nuxt<br>
+      A meal planner in Vue,<br>
+      with no Nuxt<br>
       <a href="https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x">Open in StackBlitz</a>
     </td>
   </tr>
 </table>
+
+<br clear="all">
 
 [**druxt-examples**](https://github.com/druxt/druxt-examples) has them all, with a [Node.js tool](https://github.com/druxt/druxt-example-nodejs) as well. The [Commerce shop](https://commerce.demo.druxtjs.org) and [Umami](https://umami.demo.druxtjs.org) are also live on a real Drupal. Umami's components are in [Storybook](https://storybook.umami.demo.druxtjs.org).
 
